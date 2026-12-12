@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ego lite 활용 사례 13가지 — 리포트</title>
+<style>
+:root {
+  --paper: #faf7f1; --ink: #1f1c18; --muted: #6b645a; --rule: #e3dccf; --accent: #a8431a; --soft: #f2ece1;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", "AppleMyungjo", serif;
+  --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 var(--sans); word-break: keep-all; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; }
+.masthead { border-bottom: 1px solid var(--ink); padding: 56px 0 40px; margin-bottom: 48px; }
+.masthead .inner { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.eyebrow { font: 600 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 0 0 20px; }
+h1 { font: 700 clamp(32px, 4.6vw, 54px)/1.18 var(--serif); margin: 0 0 18px; letter-spacing: -.01em; max-width: 18em; }
+.deck { font: 400 19px/1.6 var(--serif); color: var(--muted); max-width: 40em; margin: 0 0 28px; }
+.byline { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; color: var(--muted); margin: 0; padding: 0; list-style: none; }
+.byline b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; padding-bottom: 24px; }
+nav.toc h4 { font: 600 12px/1 var(--sans); letter-spacing: .14em; color: var(--muted); margin: 0 0 14px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc > ol > li { margin-bottom: 14px; }
+nav.toc > ol > li > a { color: var(--ink); font-weight: 600; display: block; }
+nav.toc > ol > li > a span { display: block; font: 600 11px/1.6 var(--sans); color: var(--accent); letter-spacing: .08em; }
+nav.toc ol ol a { color: var(--muted); display: block; padding: 2px 0 2px 10px; border-left: 1px solid var(--rule); }
+nav.toc ol ol a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+main { min-width: 0; padding-bottom: 96px; }
+section { margin-bottom: 72px; }
+h2 { font: 700 32px/1.25 var(--serif); margin: 0 0 8px; }
+.kicker { font: 600 12px/1 var(--sans); letter-spacing: .16em; color: var(--accent); margin: 0 0 12px; }
+.lead-list { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: k; }
+.lead-list li { counter-increment: k; position: relative; padding: 18px 0 18px 56px; border-top: 1px solid var(--rule); font: 400 18px/1.65 var(--serif); }
+.lead-list li::before { content: counter(k, decimal-leading-zero); position: absolute; left: 0; top: 18px; font: 700 22px/1.4 var(--serif); color: var(--accent); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 20px; }
+th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; font-size: 12px; letter-spacing: .08em; color: var(--muted); border-bottom: 1px solid var(--ink); }
+td.n { font: 700 15px/1.5 var(--serif); color: var(--accent); width: 36px; }
+td a { color: var(--ink); font-weight: 600; }
+.basics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 24px; }
+.basic h3 { font: 700 18px/1.4 var(--serif); margin: 0 0 10px; padding-top: 14px; border-top: 2px solid var(--ink); }
+.basic h3 a { font: 500 12px/1 var(--sans); margin-left: 6px; }
+.basic ul { margin: 0; padding-left: 18px; font-size: 15px; color: #3a352f; }
+.basic li { margin-bottom: 6px; }
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.features li { padding: 14px 16px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 14.5px; background: #fffdf9; }
+.features b { display: block; font: 700 20px/1.2 var(--serif); color: var(--accent); margin-bottom: 4px; }
+.part-head { border-top: 3px double var(--ink); padding-top: 22px; margin-bottom: 8px; }
+.part-desc { font: italic 400 17px/1.6 var(--serif); color: var(--muted); margin: 0; }
+.case { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; padding: 36px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+.case-no { font: 700 54px/1 var(--serif); color: var(--accent); opacity: .9; }
+.case h3 { font: 700 25px/1.3 var(--serif); margin: 2px 0 6px; }
+.case-one { font: 400 17px/1.6 var(--serif); color: var(--muted); margin: 0 0 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 0 0 18px; padding: 0; font-size: 13.5px; }
+.meta span { color: var(--muted); margin-right: 6px; font-size: 12px; letter-spacing: .06em; }
+dl { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px 14px; margin: 0 0 18px; }
+dt { font-weight: 700; font-size: 13px; color: var(--accent); padding-top: 3px; letter-spacing: .04em; }
+dd { margin: 0; }
+blockquote { margin: 0; padding: 14px 20px; background: var(--soft); border-left: 3px solid var(--accent); font: 500 16.5px/1.65 var(--serif); }
+code { font: 500 .88em/1.4 "Cascadia Code", Consolas, monospace; background: var(--soft); padding: 1px 5px; border-radius: 3px; color: #5a2a12; }
+code.pkg { background: #efe3d3; }
+#install { scroll-margin-top: 16px; }
+.dlbox { display: block; margin: 22px 0 6px; padding: 18px 22px; border: 1px solid var(--ink); background: #fffdf9; color: var(--ink); }
+.dlbox:hover { text-decoration: none; background: var(--soft); }
+.dl-k { display: block; font: 700 20px/1.4 var(--serif); color: var(--accent); }
+.dl-t { display: block; font-size: 14px; color: var(--muted); margin: 2px 0 8px; }
+.dlbox code { display: block; font-size: 13px; word-break: break-all; background: var(--soft); padding: 6px 10px; }
+.ins-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; margin-top: 18px; }
+.ins-h { font: 700 19px/1.4 var(--serif); margin: 26px 0 8px; padding-top: 12px; border-top: 2px solid var(--ink); }
+.ins-list { margin: 0; padding-left: 18px; font-size: 15px; color: #3a352f; }
+.ins-list li { margin-bottom: 8px; }
+.ins-small { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+.ins-steps { margin-top: 0; }
+.ins-steps li { font: 400 15.5px/1.7 var(--sans); padding: 12px 0 12px 44px; }
+.ins-steps li::before { font-size: 18px; top: 12px; }
+table.ins-dirs { margin-top: 6px; }
+table.ins-dirs td.ag { width: 130px; font-weight: 600; }
+table td small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.ins-warn { margin-top: 22px; font: 400 15px/1.7 var(--sans); }
+.ins-warn b { color: var(--accent); margin-right: 6px; }
+.principles { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; counter-reset: p; }
+.principles li { counter-increment: p; padding: 20px 0 20px 48px; border-top: 1px solid var(--rule); position: relative; }
+.principles li::before { content: counter(p); position: absolute; left: 0; top: 16px; font: 700 30px/1 var(--serif); color: var(--accent); }
+.principles h3 { font: 700 18px/1.4 var(--serif); margin: 0 0 4px; }
+.principles p { margin: 0; font-size: 15px; color: #3a352f; }
+.principles .refs { margin-top: 6px; font-size: 13px; display: flex; gap: 10px; }
+footer { border-top: 1px solid var(--ink); padding: 24px 0 48px; font-size: 13px; color: var(--muted); }
+footer .inner { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 960px) {
+  .wrap { grid-template-columns: 1fr; gap: 0; }
+  nav.toc { display: none; }
+  .basics, .ins-cols { grid-template-columns: 1fr; }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .principles { grid-template-columns: 1fr; }
+  .case { grid-template-columns: 1fr; }
+  .case-no { font-size: 40px; }
+  table td:nth-child(4), table th:nth-child(4) { display: none; }
+}
+@media print {
+  nav.toc { display: none; }
+  .wrap { grid-template-columns: 1fr; }
+  body { background: #fff; font-size: 12pt; }
+  .case { break-inside: avoid; }
+  a { color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="inner">
+  <p class="eyebrow">Video Report · ego lite</p>
+  <h1>내 브라우저를 에이전트와 나눠 쓰는 13가지 방법</h1>
+  <p class="deck">단테랩스 「AI 브라우저 ego lite｜고수처럼 쓰는 법 13가지 대공개」 영상을 사례별로 정리했습니다. 논문 읽기부터 영화음악, 홈택스 서류까지, ego lite에 무엇을 어떻게 맡겼고 어떤 원칙이 반복되는지 담았습니다.</p>
+  <ul class="byline">
+    <li><b>채널</b>단테랩스</li>
+    <li><b>게시</b>2026-12-08</li>
+    <li><b>길이</b>38:40</li>
+    <li><b>정리</b>2026-12-12</li>
+    <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM" target="_blank" rel="noopener">원본 영상 보기 ↗</a></li>
+    <li><a href="#install">스킬 설치 방법 ↓</a></li>
+  </ul>
+</div></header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="목차">
+    <h4>목차</h4>
+    <ol>
+      <li><a href="#summary"><span>OVERVIEW</span>핵심 요약</a></li>
+      <li><a href="#basics"><span>PART 1</span>설치와 기본기</a></li>
+      <li><a href="#p2"><span>PART 2</span>같이 보기</a><ol><li><a href="#case-1">1. 영어 논문 같이 읽기</a></li><li><a href="#case-2">2. NASA 뉴스 같이 읽기</a></li><li><a href="#case-3">3. Slack 설정 따라가기</a></li><li><a href="#case-4">4. Folio 요소 피드백</a></li></ol></li><li><a href="#p3"><span>PART 3</span>만들기</a><ol><li><a href="#case-5">5. 증명사진</a></li><li><a href="#case-6">6. 중고 판매 사진</a></li><li><a href="#case-7">7. BandLab 영화음악</a></li></ol></li><li><a href="#p4"><span>PART 4</span>비교하고 모으기</a><ol><li><a href="#case-8">8. 쇼핑몰 네 곳 비교</a></li><li><a href="#case-9">9. API 기반 스크래핑</a></li></ol></li><li><a href="#p5"><span>PART 5</span>로그인과 서류</a><ol><li><a href="#case-10">10. Folio 로그인 자동화</a></li><li><a href="#case-11">11. 카드 내역 가계부</a></li><li><a href="#case-12">12. 청구 메일 → 홈택스</a></li></ol></li><li><a href="#p6"><span>PART 6</span>복제</a><ol><li><a href="#case-13">13. React 페이지 복제</a></li></ol></li>
+      <li><a href="#install"><span>INSTALL</span>스킬 설치 방법</a></li>
+      <li><a href="#principles"><span>CLOSING</span>반복되는 원칙</a></li>
+    </ol>
+  </nav>
+  <main>
+    <section id="summary">
+      <p class="kicker">OVERVIEW</p>
+      <h2>핵심 요약</h2>
+      <ol class="lead-list"><li>ego lite는 에이전트를 내장하지 않는다. 평소 쓰던 에이전트가 ego-browser 스킬로 내 로그인 브라우저를 다루고, 사람은 같은 화면을 보며 필요할 때 넘겨받는다.</li><li>13가지 사례는 &#x27;같이 보기 → 만들기 → 비교·수집 → 로그인·서류 → 복제&#x27;로 갈수록 맡기는 범위가 넓어진다.</li><li>공통 원칙은 원문 위에 얹기, 기존 웹 도구 재사용, 병렬화, 데이터 원천 수집, 민감 단계의 사람 통제, 실물로 지시하기다.</li></ol>
+      <table>
+        <thead><tr><th>#</th><th>사례</th><th>파트</th><th>스킬</th><th>한 줄 요약</th></tr></thead>
+        <tbody><tr><td class="n">1</td><td><a href="#case-1">영어 논문 같이 읽기</a></td><td>같이 보기</td><td>읽기 스킬</td><td>핵심 구절만 색칠하고, 마우스를 올리면 번역·해설</td></tr><tr><td class="n">2</td><td><a href="#case-2">NASA 뉴스 같이 읽기</a></td><td>같이 보기</td><td>읽기 스킬</td><td>숫자의 비교 기준이 나온 구절만 강조하고 풀이</td></tr><tr><td class="n">3</td><td><a href="#case-3">Slack 설정 따라가기</a></td><td>같이 보기</td><td>가이드 요청</td><td>다음에 누를 버튼에 빨간 박스로 라이브 튜토리얼</td></tr><tr><td class="n">4</td><td><a href="#case-4">Folio 요소 피드백</a></td><td>같이 보기</td><td>요소 피드백 스킬</td><td>화면 요소를 직접 짚어 메모하고 한 번에 반영</td></tr><tr><td class="n">5</td><td><a href="#case-5">증명사진</a></td><td>만들기</td><td>egolite_photo</td><td>Photopea로 배경색·크롭·JPG 저장</td></tr><tr><td class="n">6</td><td><a href="#case-6">중고 판매 사진</a></td><td>만들기</td><td>egolite_photo</td><td>배경 제거·정사각형·판매 문구를 같은 규격으로</td></tr><tr><td class="n">7</td><td><a href="#case-7">BandLab 영화음악</a></td><td>만들기</td><td>ego-bandlab-composer</td><td>피아노 롤에 악기별 음표를 찍어 트랙으로 남김</td></tr><tr><td class="n">8</td><td><a href="#case-8">쇼핑몰 네 곳 비교</a></td><td>비교하고 모으기</td><td>egolite_shop</td><td>4개 쇼핑몰 동시 검색·장바구니, 결과는 표 하나로</td></tr><tr><td class="n">9</td><td><a href="#case-9">API 기반 스크래핑</a></td><td>비교하고 모으기</td><td>ego-scrape</td><td>화면 대신 응답에서 리뷰·검색 결과를 CSV로</td></tr><tr><td class="n">10</td><td><a href="#case-10">Folio 로그인 자동화</a></td><td>로그인과 서류</td><td>Bitwarden 연동</td><td>비밀번호를 채팅에 안 쓰고 클립보드로 로그인</td></tr><tr><td class="n">11</td><td><a href="#case-11">카드 내역 가계부</a></td><td>로그인과 서류</td><td>가계부 스킬</td><td>카드 내역 48건을 구글 시트로, 대시보드까지</td></tr><tr><td class="n">12</td><td><a href="#case-12">청구 메일 → 홈택스</a></td><td>로그인과 서류</td><td>요청문으로 지시</td><td>메일 내용으로 세금계산서 양식을 채우고 발급 직전 정지</td></tr><tr><td class="n">13</td><td><a href="#case-13">React 페이지 복제</a></td><td>복제</td><td>복제 스킬</td><td>레퍼런스 페이지를 영역별로 React 코드로 재현</td></tr></tbody>
+      </table>
+    </section>
+
+    <section id="basics">
+      <p class="kicker">PART 1</p>
+      <h2>설치와 기본기</h2>
+      <div class="basics"><div class="basic"><h3>설치와 로그인 환경 <a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=76s" target="_blank" rel="noopener">1:16 ↗</a></h3><ul><li>lite.ego.app에서 macOS·Windows용을 받아 설치 마법사로 설치</li><li>첫 실행 때 Chrome·Safari의 비밀번호·쿠키·즐겨찾기를 가져와 로그인 상태가 그대로 넘어온다</li></ul></div><div class="basic"><h3>Space와 기본 조작 <a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=192s" target="_blank" rel="noopener">3:12 ↗</a></h3><ul><li>탭은 왼쪽 세로 배치, 분할 뷰 지원</li><li>Space는 탭 묶음을 통째로 기억하는 작업 공간. 창을 새로 열지 않고 Space만 바꿔 전환한다</li><li>Space마다 프로필(쿠키)을 따로 둘 수 있어 같은 사이트의 여러 계정을 동시에 쓴다</li></ul></div><div class="basic"><h3>ego-browser 스킬 <a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=363s" target="_blank" rel="noopener">6:03 ↗</a></h3><ul><li>에이전트는 내장되어 있지 않다. 설치하면 ego-browser CLI와 스킬이 함께 깔리고, 쓰던 에이전트가 이를 이용한다</li><li>작업마다 새 Space를 열고 끝나면 닫는다. 제어권 버튼으로 사람과 에이전트가 번갈아 조작한다</li><li>페이지는 스냅샷(DOM 구조를 텍스트로)과 스크린샷(구조로 알 수 없는 화면) 두 방식으로 읽는다</li></ul></div></div>
+      <ol class="features"><li><b>1</b>페이지 구조 읽기</li><li><b>2</b>스크린샷으로 화면 보기</li><li><b>3</b>클릭·입력·스크롤 조작</li><li><b>4</b>페이지 위에 표시</li><li><b>5</b>탭·Space 관리</li><li><b>6</b>사람 개입</li><li><b>7</b>파일 올리기·내려받기</li><li><b>8</b>결과 검증</li></ol>
+    </section>
+
+    
+<section class="part" id="p2">
+  <header class="part-head">
+    <p class="kicker">PART 2 · 사례 1–4</p>
+    <h2>같이 보기</h2>
+    <p class="part-desc">원문은 그대로 두고 화면 위에 하이라이트·해설·안내를 얹는다</p>
+  </header>
+  
+<article class="case" id="case-1">
+  <div class="case-no">01</div>
+  <div class="case-body">
+    <h3>영어 논문 같이 읽기</h3>
+    <p class="case-one">핵심 구절만 색칠하고, 마우스를 올리면 번역·해설</p>
+    <ul class="meta">
+      <li><span>스킬</span>읽기 스킬</li>
+      <li><span>기능</span>화면 위 표시</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">ego-reading-guide</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=807s" target="_blank" rel="noopener">영상 13:27 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>&#x27;Attention Is All You Need&#x27; 6.2절. 모델 설정을 바꿔 가며 번역 성능을 비교하는 대목</dd>
+      <dt>방법</dt><dd>실험 결과를 이해하는 데 필요한 구절만 색칠해 달라고 요청</dd>
+      <dt>결과</dt><dd>색칠된 구절에 마우스를 올리면 그 자리에 한국어 번역과 보충 설명이 뜬다. &quot;head 수를 바꿔도 전체 계산량은 같게 맞췄다&quot;처럼 놓치기 쉬운 조건을 원문에서 바로 짚어 준다</dd>
+    </dl>
+    <blockquote>긴 문서를 요약하기보다 원문 속 핵심을 강조하고 해설을 받는 쪽이 이해에 더 도움이 된다</blockquote>
+  </div>
+</article>
+<article class="case" id="case-2">
+  <div class="case-no">02</div>
+  <div class="case-body">
+    <h3>NASA 뉴스 같이 읽기</h3>
+    <p class="case-one">숫자의 비교 기준이 나온 구절만 강조하고 풀이</p>
+    <ul class="meta">
+      <li><span>스킬</span>읽기 스킬</li>
+      <li><span>기능</span>화면 위 표시</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">ego-news-reading</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=889s" target="_blank" rel="noopener">영상 14:49 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>영어 기사에서 숫자는 읽었는데 무엇을 기준으로 한 숫자인지 헷갈릴 때</dd>
+      <dt>방법</dt><dd>논문 탭은 둔 채 같은 Space에 NASA 기사를 열고, Hermes 채팅에서 &quot;비교 기준 구절만 강조하고 마우스를 올리면 한국어로 풀어 줘&quot;라고 요청</dd>
+      <dt>결과</dt><dd>기사에는 두 구절만 색이 들어가고 채팅에는 표로 정리된다. 마우스를 올리면 번역과 함께 &#x27;32분&#x27;이 무슨 뜻인지까지 풀어 준다</dd>
+    </dl>
+    <blockquote>본문은 건드리지 않고 레이어만 얹으니 읽던 흐름이 끊기지 않는다</blockquote>
+  </div>
+</article>
+<article class="case" id="case-3">
+  <div class="case-no">03</div>
+  <div class="case-body">
+    <h3>Slack 설정 따라가기</h3>
+    <p class="case-one">다음에 누를 버튼에 빨간 박스로 라이브 튜토리얼</p>
+    <ul class="meta">
+      <li><span>스킬</span>가이드 요청</li>
+      <li><span>기능</span>화면 위 표시 · 사람 개입</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">ego-tutorial-builder</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=983s" target="_blank" rel="noopener">영상 16:23 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>튜토리얼을 보고 따라 하다가 내 화면에서는 어느 버튼인지 헷갈릴 때</dd>
+      <dt>방법</dt><dd>&quot;Space 23번에 Slack 앱 만들기 가이드를 띄워 줘. 버튼은 내가 직접 누를게&quot;라고 요청</dd>
+      <dt>결과</dt><dd>Create New App 버튼에 빨간 테두리가 그려지고, 화면이 넘어갈 때마다 다음에 누를 곳(앱 이름·워크스페이스·권한 메뉴)을 계속 짚어 준다</dd>
+    </dl>
+    <blockquote>에이전트는 안내하고 클릭은 사람이 하는 라이브 튜토리얼. 어려운 설정에 특히 유용하다</blockquote>
+  </div>
+</article>
+<article class="case" id="case-4">
+  <div class="case-no">04</div>
+  <div class="case-body">
+    <h3>Folio 요소 피드백</h3>
+    <p class="case-one">화면 요소를 직접 짚어 메모하고 한 번에 반영</p>
+    <ul class="meta">
+      <li><span>스킬</span>요소 피드백 스킬</li>
+      <li><span>기능</span>화면 위 표시</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">ego-element-feedback</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=1073s" target="_blank" rel="noopener">영상 17:53 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>비슷한 버튼이 여러 개라 캡처나 글로는 어떤 걸 고칠지 설명하기 어려울 때</dd>
+      <dt>방법</dt><dd>선택 도구로 바꿀 요소를 하나씩 누르고 원하는 문구를 메모한 뒤 &quot;방금 남긴 피드백 반영해 줘&quot;라고 한 번만 보냄</dd>
+      <dt>결과</dt><dd>둘 다 &#x27;시작하기&#x27;였던 버튼이 Starter는 &#x27;바로 시작하기&#x27;, Team은 &#x27;팀 체험 시작&#x27;으로 바뀌고 위쪽 그림도 작아졌다</dd>
+    </dl>
+    <blockquote>화면을 직접 짚어 전달하니 지시가 정확해진다</blockquote>
+  </div>
+</article>
+</section>
+<section class="part" id="p3">
+  <header class="part-head">
+    <p class="kicker">PART 3 · 사례 5–7</p>
+    <h2>만들기</h2>
+    <p class="part-desc">코드를 새로 짜지 않고 이미 있는 웹 편집기를 맡긴다</p>
+  </header>
+  
+<article class="case" id="case-5">
+  <div class="case-no">05</div>
+  <div class="case-body">
+    <h3>증명사진</h3>
+    <p class="case-one">Photopea로 배경색·크롭·JPG 저장</p>
+    <ul class="meta">
+      <li><span>스킬</span>egolite_photo</li>
+      <li><span>기능</span>웹 편집기 조작</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">egolite_photo</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=1174s" target="_blank" rel="noopener">영상 19:34 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>사진마다 편집 코드를 새로 짜는 대신 브라우저의 사진 편집기 Photopea를 맡기기</dd>
+      <dt>방법</dt><dd>사진을 첨부하고 &quot;배경은 연한 하늘색, 얼굴과 어깨가 들어가게 잘라서 JPG로 저장해 줘&quot;라고 요청</dd>
+      <dt>결과</dt><dd>색상 선택기와 단색 채우기로 배경을 바꾸고, 세로로 구도를 잡아 JPG로 내보낸다</dd>
+    </dl>
+    <blockquote>자르기·저장은 편집기에 이미 있는 기능이라 다시 구현할 필요가 없다. 토큰이 절약되고 같은 규격을 반복하기 쉽다</blockquote>
+  </div>
+</article>
+<article class="case" id="case-6">
+  <div class="case-no">06</div>
+  <div class="case-body">
+    <h3>중고 판매 사진</h3>
+    <p class="case-one">배경 제거·정사각형·판매 문구를 같은 규격으로</p>
+    <ul class="meta">
+      <li><span>스킬</span>egolite_photo</li>
+      <li><span>기능</span>웹 편집기 조작</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">egolite_sale_photo</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=1295s" target="_blank" rel="noopener">영상 21:35 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>판매 사진마다 배경을 정리하고 모델명을 넣는 일이 반복될 때</dd>
+      <dt>방법</dt><dd>마우스 사진과 함께 &quot;밝기 보정, 흰 배경, 정사각형, JPG&quot;, 문구 &#x27;로지텍 MX Master 4 / 상태 좋음, 직거래 가능&#x27;을 전달</dd>
+      <dt>결과</dt><dd>책상과 뒤쪽 물건을 지워 제품만 남기고, 정사각형 캔버스 위쪽 여백에 모델명과 거래 조건을 두 줄로 넣었다</dd>
+    </dl>
+    <blockquote>사진 한 장은 생성형 AI로도 되지만, 여러 장의 여백과 글자 위치를 똑같이 맞추려면 편집기 템플릿을 재사용하는 편이 낫다</blockquote>
+  </div>
+</article>
+<article class="case" id="case-7">
+  <div class="case-no">07</div>
+  <div class="case-body">
+    <h3>BandLab 영화음악</h3>
+    <p class="case-one">피아노 롤에 악기별 음표를 찍어 트랙으로 남김</p>
+    <ul class="meta">
+      <li><span>스킬</span>ego-bandlab-composer</li>
+      <li><span>기능</span>스크린샷 + 조작</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">ego-bandlab-composer</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=1426s" target="_blank" rel="noopener">영상 23:46 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>완성 파일만 주는 AI 음악 대신, 음 하나까지 고칠 수 있는 프로젝트가 필요할 때</dd>
+      <dt>방법</dt><dd>웹 작곡 서비스 BandLab 프로젝트를 열어 두고 &quot;피아노로 시작해서 낮은 현악기를 더해 줘&quot;라고 요청</dd>
+      <dt>결과</dt><dd>포인터를 따라 피아노 롤에 음표가 하나씩 찍히고, 피아노·바이올린·첼로가 각각 트랙으로 남는다</dd>
+    </dl>
+    <blockquote>나중에 이어서 편집할 수 있고, 직접 만든 멜로디라 저작권 부담도 적다. 구조로 읽을 수 없는 화면이라 스크린샷 방식을 쓰는 대표 사례</blockquote>
+  </div>
+</article>
+</section>
+<section class="part" id="p4">
+  <header class="part-head">
+    <p class="kicker">PART 4 · 사례 8–9</p>
+    <h2>비교하고 모으기</h2>
+    <p class="part-desc">Space 병렬 작업과 내부 API로 빠르게 모은다</p>
+  </header>
+  
+<article class="case" id="case-8">
+  <div class="case-no">08</div>
+  <div class="case-body">
+    <h3>쇼핑몰 네 곳 비교</h3>
+    <p class="case-one">4개 쇼핑몰 동시 검색·장바구니, 결과는 표 하나로</p>
+    <ul class="meta">
+      <li><span>스킬</span>egolite_shop</li>
+      <li><span>기능</span>Space 병렬 작업</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">egolite_shop</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=1569s" target="_blank" rel="noopener">영상 26:09 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>같은 상품을 여러 쇼핑몰에서 찾아 비교하고 장바구니에 담아 둘 때</dd>
+      <dt>방법</dt><dd>운동화 모델 번호와 270 사이즈를 한 번만 적고 쿠팡·11번가·무신사·네이버 쇼핑을 지정</dd>
+      <dt>결과</dt><dd>쇼핑몰마다 Space가 하나씩 생겨 네 곳이 동시에 Running. 마지막에 가격과 배송 조건이 표 하나로 보고된다</dd>
+    </dl>
+    <blockquote>서로 기다릴 필요가 없는 일은 요청 한 번에 병렬로 맡긴다</blockquote>
+  </div>
+</article>
+<article class="case" id="case-9">
+  <div class="case-no">09</div>
+  <div class="case-body">
+    <h3>API 기반 스크래핑</h3>
+    <p class="case-one">화면 대신 응답에서 리뷰·검색 결과를 CSV로</p>
+    <ul class="meta">
+      <li><span>스킬</span>ego-scrape</li>
+      <li><span>기능</span>내부 API 응답 수집</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">ego-scrape</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=1674s" target="_blank" rel="noopener">영상 27:54 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>페이지를 넘기며 DOM을 읽는 방식의 스크래핑이 느리고 번거로울 때</dd>
+      <dt>방법</dt><dd>개발자 도구 Network 탭에서 상품평 API(페이지 번호·페이지당 개수)를 확인하고 /ego-scrape로 쿠팡 리뷰를 요청</dd>
+      <dt>결과</dt><dd>페이지 번호만 바꿔 160개 중 100개를 CSV로 저장. 네이버 쇼핑 &#x27;미니PC&#x27; 첫 페이지의 상품명·가격·스토어명·링크도 CSV로 뽑았다</dd>
+    </dl>
+    <blockquote>요청을 제한하는 사이트는 허용된 간격을 지키고, 제한 응답이 오면 멈추는 게 안전하다</blockquote>
+  </div>
+</article>
+</section>
+<section class="part" id="p5">
+  <header class="part-head">
+    <p class="kicker">PART 5 · 사례 10–12</p>
+    <h2>로그인과 서류</h2>
+    <p class="part-desc">민감한 단계는 사람이 쥐고 반복 입력만 맡긴다</p>
+  </header>
+  
+<article class="case" id="case-10">
+  <div class="case-no">10</div>
+  <div class="case-body">
+    <h3>Folio 로그인 자동화</h3>
+    <p class="case-one">비밀번호를 채팅에 안 쓰고 클립보드로 로그인</p>
+    <ul class="meta">
+      <li><span>스킬</span>Bitwarden 연동</li>
+      <li><span>기능</span>로그인 처리</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">ego-login-autofill</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=1808s" target="_blank" rel="noopener">영상 30:08 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>자동화 도중 로그인 화면을 만나 막힐 때</dd>
+      <dt>방법</dt><dd>Bitwarden Secrets Manager에서 계정 비밀번호를 클립보드로 바로 복사해 로그인 폼에 붙여 넣게 함(실무에서는 bws CLI로 화면 없이 가능)</dd>
+      <dt>결과</dt><dd>&quot;이 탭에 Bitwarden을 이용해서 로그인해 줘&quot; 한 줄로 폼이 채워지고 &#x27;로그인 완료&#x27;가 떴다</dd>
+    </dl>
+    <blockquote>핵심은 에이전트가 비밀번호를 읽지 않게 하는 것</blockquote>
+  </div>
+</article>
+<article class="case" id="case-11">
+  <div class="case-no">11</div>
+  <div class="case-body">
+    <h3>카드 내역 가계부</h3>
+    <p class="case-one">카드 내역 48건을 구글 시트로, 대시보드까지</p>
+    <ul class="meta">
+      <li><span>스킬</span>가계부 스킬</li>
+      <li><span>기능</span>사이트 간 옮겨 적기</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">egolite_ledger</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=1902s" target="_blank" rel="noopener">영상 31:42 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>카드 내역을 가계부에 한 줄씩 옮겨 적기가 번거로울 때</dd>
+      <dt>방법</dt><dd>카드사 로그인은 직접 하고 &quot;하나카드 11월 이용내역을 구글 시트에 정리해 줘&quot;라고 요청</dd>
+      <dt>결과</dt><dd>48건이 날짜·금액·분류와 함께 입력되고 예산 대비 지출 막대가 생겼다. 시트 안의 Gemini로 대시보드를 만들어 예산 초과 3개와 지출이 몰린 날을 확인</dd>
+    </dl>
+    <blockquote>옮겨 적기는 에이전트가, 판단은 사람이. 에이전트가 에이전트(Gemini)를 쓰는 흐름</blockquote>
+  </div>
+</article>
+<article class="case" id="case-12">
+  <div class="case-no">12</div>
+  <div class="case-body">
+    <h3>청구 메일 → 홈택스</h3>
+    <p class="case-one">메일 내용으로 세금계산서 양식을 채우고 발급 직전 정지</p>
+    <ul class="meta">
+      <li><span>스킬</span>요청문으로 지시</li>
+      <li><span>기능</span>양식 채우기 + 직전 정지</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">egolite_hometax</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=2028s" target="_blank" rel="noopener">영상 33:48 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>거래처의 발급 요청 메일을 보며 홈택스에 품목과 금액을 옮겨 적는 일</dd>
+      <dt>방법</dt><dd>&quot;메일을 읽고 홈택스 양식을 채워 줘. 발급하기 버튼은 누르지 말고 바로 직전에 멈춰 줘&quot;라고 요청</dd>
+      <dt>결과</dt><dd>메일에서 품목과 금액을 확인하고 홈택스 양식을 채운 뒤, 발급하기 버튼 앞에서 멈췄다</dd>
+    </dl>
+    <blockquote>어디까지 맡길지를 요청문에 미리 적어 두고, 되돌리기 어려운 마지막 결정은 사람이 한다</blockquote>
+  </div>
+</article>
+</section>
+<section class="part" id="p6">
+  <header class="part-head">
+    <p class="kicker">PART 6 · 사례 13</p>
+    <h2>복제</h2>
+    <p class="part-desc">레퍼런스 페이지를 고칠 수 있는 코드로 재현한다</p>
+  </header>
+  
+<article class="case" id="case-13">
+  <div class="case-no">13</div>
+  <div class="case-body">
+    <h3>React 페이지 복제</h3>
+    <p class="case-one">레퍼런스 페이지를 영역별로 React 코드로 재현</p>
+    <ul class="meta">
+      <li><span>스킬</span>복제 스킬</li>
+      <li><span>기능</span>DOM 분석</li>
+      <li><span>배포 스킬</span><a href="#install"><code class="pkg">ego-site-clone</code></a></li>
+      <li><a href="https://www.youtube.com/watch?v=G72lXKwk8rM&t=2133s" target="_blank" rel="noopener">영상 35:33 ↗</a></li>
+    </ul>
+    <dl>
+      <dt>상황</dt><dd>마음에 드는 레퍼런스의 느낌(표지 크기, 버튼 위치, 동작)을 말로 설명하기 어려울 때</dd>
+      <dt>방법</dt><dd>교보문고 상세 페이지와 빈 탭을 나란히 열고 &quot;맨 위 메뉴부터 한 영역씩 만들어 줘&quot;. 스크롤 구성과 표지 미리보기 동작도 원본 기준으로 확인 요청</dd>
+      <dt>결과</dt><dd>에이전트가 DOM을 분석해 새로 짠 React 코드로 제목·표지·추천 도서 배치까지 원본과 거의 같게 재현했다</dd>
+    </dl>
+    <blockquote>손에 남는 건 캡처가 아니라 고칠 수 있는 코드. &quot;이 배치와 이 동작 살려 줘&quot;처럼 실물을 짚어 지시한다</blockquote>
+  </div>
+</article>
+</section>
+
+    <section id="install">
+      <p class="kicker">INSTALL</p>
+      <h2>영상의 스킬을 내 에이전트에 설치하기</h2>
+      <p class="part-desc">단테랩스 자료실에 영상에서 쓴 스킬 폴더 13개가 zip 하나로 공개되어 있습니다. 무료 회원 로그인 후 내려받을 수 있습니다.</p>
+      <a class="dlbox" href="https://dante-labs.com/blog/ego-lite-13-examples-skills" target="_blank" rel="noopener">
+        <span class="dl-k">단테랩스 자료실 ↗</span>
+        <span class="dl-t">ego-lite-13-skills-v1.0.zip · 95KB · MIT (Copyright (c) 2026 Dante Labs)</span>
+        <code>https://dante-labs.com/blog/ego-lite-13-examples-skills</code>
+      </a>
+      <div class="ins-cols">
+        <div><h3 class="ins-h">준비물</h3><ul class="ins-list"><li><b>ego lite</b> — 설치 후 터미널에서 <code>ego-browser</code> 명령 목록이 나오면 준비 끝</li><li><b>스킬을 읽는 에이전트</b> — Claude Code, Codex, Hermes</li><li><b>Python 3</b> — <code>ego-tutorial-builder</code>, <code>ego-scrape</code>가 사용. Windows에서 <code>python3</code>가 스토어 안내만 띄우면 <code>python</code>으로 실행</li><li><b>서비스 계정</b> — BandLab, 쇼핑몰, 카드사, 구글 시트, 홈택스 등 예시별로</li></ul>
+          <p class="ins-small">ego lite 내려받기: <a href="https://link.ego.app/dante-labs" target="_blank" rel="noopener">https://link.ego.app/dante-labs</a></p></div>
+        <div><h3 class="ins-h">설치 3단계</h3><ol class="lead-list ins-steps"><li>자료실에 로그인(무료 회원)해 <code>ego-lite-13-skills-v1.0.zip</code>을 내려받고 압축을 풉니다. <code>skills/</code> 안에 스킬 폴더 13개가 있습니다.</li><li>쓰고 싶은 스킬 폴더를 이름을 바꾸지 말고 에이전트의 스킬 폴더에 통째로 넣습니다. ego lite가 만든 <code>ego-browser</code> 폴더 옆에 나란히 둡니다.</li><li>에이전트를 새 세션으로 열고, 요청 첫머리에 스킬 이름을 적어 보냅니다. 예: <code>/ego-reading-guide …</code></li></ol></div>
+      </div>
+      <h3 class="ins-h">에이전트별 스킬 폴더</h3>
+      <table class="ins-dirs"><tbody><tr><td class='ag'>Claude Code</td><td><code>~/.claude/skills/</code></td></tr><tr><td class='ag'>Codex</td><td><code>~/.agents/skills/  (환경에 따라 ~/.codex/skills/)</code></td></tr><tr><td class='ag'>Hermes</td><td><code>~/.hermes/skills/  또는  ~/.hermes/profiles/&lt;프로필&gt;/skills/</code></td></tr></tbody></table>
+      <h3 class="ins-h">사례별 스킬 이름</h3>
+      <p class="ins-small">2·6·10번은 영상에서 쓴 범용 스킬을 따로 쓰기 쉽게 전용 스킬로 나눈 이름입니다.</p>
+      <table>
+        <thead><tr><th>#</th><th>사례</th><th>배포 스킬 폴더</th><th>영상</th></tr></thead>
+        <tbody><tr><td class='n'>1</td><td><a href='#case-1'>영어 논문 같이 읽기</a></td><td><code class='pkg'>ego-reading-guide</code></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=807s' target='_blank' rel='noopener'>13:27</a></td></tr><tr><td class='n'>2</td><td><a href='#case-2'>NASA 뉴스 같이 읽기</a></td><td><code class='pkg'>ego-news-reading</code><small>영상에서는 ego-reading-guide</small></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=889s' target='_blank' rel='noopener'>14:49</a></td></tr><tr><td class='n'>3</td><td><a href='#case-3'>Slack 설정 따라가기</a></td><td><code class='pkg'>ego-tutorial-builder</code></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=983s' target='_blank' rel='noopener'>16:23</a></td></tr><tr><td class='n'>4</td><td><a href='#case-4'>Folio 요소 피드백</a></td><td><code class='pkg'>ego-element-feedback</code></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=1073s' target='_blank' rel='noopener'>17:53</a></td></tr><tr><td class='n'>5</td><td><a href='#case-5'>증명사진</a></td><td><code class='pkg'>egolite_photo</code></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=1174s' target='_blank' rel='noopener'>19:34</a></td></tr><tr><td class='n'>6</td><td><a href='#case-6'>중고 판매 사진</a></td><td><code class='pkg'>egolite_sale_photo</code><small>영상에서는 egolite_photo</small></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=1295s' target='_blank' rel='noopener'>21:35</a></td></tr><tr><td class='n'>7</td><td><a href='#case-7'>BandLab 영화음악</a></td><td><code class='pkg'>ego-bandlab-composer</code></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=1426s' target='_blank' rel='noopener'>23:46</a></td></tr><tr><td class='n'>8</td><td><a href='#case-8'>쇼핑몰 네 곳 비교</a></td><td><code class='pkg'>egolite_shop</code></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=1569s' target='_blank' rel='noopener'>26:09</a></td></tr><tr><td class='n'>9</td><td><a href='#case-9'>API 기반 스크래핑</a></td><td><code class='pkg'>ego-scrape</code></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=1674s' target='_blank' rel='noopener'>27:54</a></td></tr><tr><td class='n'>10</td><td><a href='#case-10'>Folio 로그인 자동화</a></td><td><code class='pkg'>ego-login-autofill</code><small>영상에서는 ego-browser (기본 스킬)</small></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=1808s' target='_blank' rel='noopener'>30:08</a></td></tr><tr><td class='n'>11</td><td><a href='#case-11'>카드 내역 가계부</a></td><td><code class='pkg'>egolite_ledger</code></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=1902s' target='_blank' rel='noopener'>31:42</a></td></tr><tr><td class='n'>12</td><td><a href='#case-12'>청구 메일 → 홈택스</a></td><td><code class='pkg'>egolite_hometax</code></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=2028s' target='_blank' rel='noopener'>33:48</a></td></tr><tr><td class='n'>13</td><td><a href='#case-13'>React 페이지 복제</a></td><td><code class='pkg'>ego-site-clone</code></td><td><a href='https://www.youtube.com/watch?v=G72lXKwk8rM&t=2133s' target='_blank' rel='noopener'>35:33</a></td></tr></tbody>
+      </table>
+      <blockquote class="ins-warn"><b>사람이 확인할 단계</b> 로그인·본인 인증은 직접 합니다. 쇼핑은 장바구니까지만, 가계부는 조회만, 홈택스는 「발급하기」 직전에서 멈춥니다(발급은 되돌릴 수 없음). 스크래핑은 이용약관과 요청 제한을 지키고, 페이지 복제는 학습·참고용입니다.</blockquote>
+    </section>
+
+    <section id="principles">
+      <p class="kicker">CLOSING</p>
+      <h2>영상에서 반복되는 원칙 여섯 가지</h2>
+      <ol class="principles"><li><h3>원문은 그대로, 위에 얹기</h3><p>하이라이트·해설·빨간 박스 안내로 읽기와 따라 하기를 돕는다</p><p class="refs"><a href="#case-1">사례 1</a> <a href="#case-2">사례 2</a> <a href="#case-3">사례 3</a> <a href="#case-4">사례 4</a></p></li><li><h3>이미 있는 웹 도구를 맡기기</h3><p>Photopea·BandLab·구글 시트처럼 검증된 도구를 조작하게 해 코드와 토큰을 아낀다</p><p class="refs"><a href="#case-5">사례 5</a> <a href="#case-6">사례 6</a> <a href="#case-7">사례 7</a> <a href="#case-11">사례 11</a></p></li><li><h3>기다릴 필요 없는 일은 병렬로</h3><p>사이트마다 Space를 하나씩 열어 동시에 진행하고 결과만 모은다</p><p class="refs"><a href="#case-8">사례 8</a></p></li><li><h3>화면보다 데이터 원천</h3><p>화면을 그리는 내부 API 응답에서 바로 수집한다</p><p class="refs"><a href="#case-9">사례 9</a></p></li><li><h3>민감한 단계는 사람이</h3><p>비밀번호는 에이전트가 읽지 않게, 발급처럼 되돌리기 어려운 동작은 직전에 멈추게 한다</p><p class="refs"><a href="#case-10">사례 10</a> <a href="#case-12">사례 12</a></p></li><li><h3>말 대신 실물로 지시</h3><p>화면 요소를 짚거나 레퍼런스 페이지를 열어 보여 주면 목표가 분명해진다</p><p class="refs"><a href="#case-4">사례 4</a> <a href="#case-13">사례 13</a></p></li></ol>
+    </section>
+  </main>
+</div>
+
+<footer><div class="inner">
+  출처: 단테랩스, 「AI 브라우저 ego lite｜고수처럼 쓰는 법 13가지 대공개」(2026-12-08). 한국어 자막(280줄)을 바탕으로 2026-12-12에 정리했습니다. 각 사례의 시간 링크는 영상의 해당 지점으로 이동합니다.
+</div></footer>
+</body>
+</html>

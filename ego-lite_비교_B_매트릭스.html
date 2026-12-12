@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에이전트에게 브라우저를 맡기는 다섯 가지 방법 — 비교 매트릭스</title>
+<style>
+:root { --bg:#0d1117; --panel:#151b23; --panel2:#1b2230; --line:#2a3240; --ink:#e8ecf2; --muted:#9aa4b2; --dim:#6b7686;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; --mono:"Cascadia Code",Consolas,monospace; }
+* { box-sizing:border-box; } html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 var(--sans); word-break:keep-all; }
+a { color:#7cb3ff; } code { font:500 .85em var(--mono); background:#0b0f15; padding:1px 5px; border-radius:4px; color:#c9d4e3; }
+header.top { padding:34px 28px 22px; max-width:1320px; margin:0 auto; display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; }
+.tag { font:700 11px/1 var(--mono); letter-spacing:.14em; color:#7cb3ff; margin:0 0 10px; }
+h1 { font:800 28px/1.25 var(--sans); margin:0 0 6px; } .sub { color:var(--muted); margin:0; }
+.stamp { font:12px var(--mono); color:var(--dim); text-align:right; }
+.bar { position:sticky; top:0; z-index:5; background:rgba(13,17,23,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+.bar .in { max-width:1320px; margin:0 auto; padding:10px 28px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.lbl { font:600 12px var(--sans); color:var(--dim); margin-right:4px; }
+.chip, .pre { font:600 13px var(--sans); color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:99px; padding:6px 12px; cursor:pointer; display:inline-flex; align-items:center; gap:7px; }
+.chip i { width:9px; height:9px; border-radius:50%; }
+.chip.on { color:var(--ink); border-color:#4a5568; } .chip:not(.on) i { opacity:.25; } .chip:not(.on) { text-decoration:line-through; }
+.pre.on { background:#e8ecf2; color:#0d1117; border-color:#e8ecf2; }
+.sep { width:1px; height:22px; background:var(--line); margin:0 6px; }
+main { max-width:1320px; margin:0 auto; padding:22px 28px 70px; display:grid; gap:20px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px; min-width:0; }
+.panel h2 { font:700 17px/1.3 var(--sans); margin:0 0 4px; } .panel .desc { color:var(--muted); font-size:13px; margin:0 0 16px; }
+.g2 { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:20px; }
+.rank { display:grid; gap:10px; }
+.row { display:grid; grid-template-columns:150px 1fr 48px; align-items:center; gap:12px; cursor:default; }
+.row .nm { font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px; } .row .nm i { width:10px; height:10px; border-radius:50%; flex:none; }
+.track { height:22px; background:#0f141b; border-radius:6px; position:relative; }
+.fill { position:absolute; left:0; top:0; bottom:0; border-radius:0 4px 4px 0; transition:width .35s ease; }
+.row .v { font:700 15px var(--mono); text-align:right; }
+.row.top .v::after { content:" ★"; color:#f2c94c; font-size:12px; }
+.axis { display:grid; grid-template-columns:150px 1fr 48px; gap:12px; font:11px var(--mono); color:var(--dim); margin-top:4px; }
+.axis div { display:flex; justify-content:space-between; }
+.weights { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 18px; }
+.w { display:grid; grid-template-columns:96px 1fr 22px; align-items:center; gap:8px; font-size:13px; }
+.w span:first-child { color:var(--muted); } .w b { font:700 13px var(--mono); text-align:right; }
+input[type=range] { width:100%; accent-color:#7cb3ff; }
+.tbl { overflow-x:auto; }
+table { border-collapse:separate; border-spacing:3px; width:100%; }
+.heat th { font:600 12.5px var(--sans); color:var(--muted); text-align:left; padding:6px 8px; white-space:nowrap; }
+.heat thead th { text-align:center; } .heat thead th i, .feat thead th i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+.heat td { text-align:center; font:700 14px var(--mono); padding:9px 4px; border-radius:6px; min-width:84px; cursor:default; position:relative; }
+.heat td.lo { color:#e8ecf2; } .heat td.hi { color:#0b1220; }
+.heat td:hover { outline:2px solid #e8ecf2; outline-offset:-2px; }
+.heat th small { display:block; color:var(--dim); font-weight:400; font-size:11.5px; }
+.heat tr.w0 th, .heat tr.w0 td { opacity:.28; }
+.scale { display:flex; align-items:center; gap:8px; font:11px var(--mono); color:var(--dim); margin-top:10px; }
+.scale span { width:30px; height:10px; border-radius:2px; }
+.feat th, .feat td { padding:8px 8px; font-size:13px; }
+.feat thead th { color:var(--muted); font-weight:600; text-align:center; white-space:nowrap; }
+.feat tbody th { text-align:left; font-weight:600; background:var(--panel2); border-radius:6px; }
+.feat tbody th small { display:block; font-weight:400; color:var(--dim); font-size:11.5px; }
+.feat td { text-align:center; border-radius:6px; background:#11161e; color:var(--muted); white-space:nowrap; }
+.feat td span { font-size:15px; margin-right:5px; }
+.feat td.f-yes { color:var(--ink); background:#1d2a3d; } .feat td.f-yes span { color:#7cb3ff; }
+.feat td.f-part { background:#18202b; } .feat td.f-part span { color:#9aa4b2; }
+.feat td.f-no { color:var(--dim); }
+.hid { display:none !important; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:14px; }
+.card { background:var(--panel2); border:1px solid var(--line); border-top:3px solid var(--c); border-radius:12px; padding:14px 16px; }
+.card summary { cursor:pointer; list-style:none; } .card summary::-webkit-details-marker { display:none; }
+.card .k { font:600 11px var(--mono); color:var(--dim); letter-spacing:.06em; display:block; }
+.card b { font-size:17px; display:block; margin:2px 0 4px; } .card .o { color:var(--muted); font-size:13.5px; display:block; }
+.card summary::after { content:"자세히 ▾"; font-size:12px; color:#7cb3ff; display:block; margin-top:6px; } .card[open] summary::after { content:"접기 ▴"; }
+.card dl { display:grid; grid-template-columns:72px 1fr; gap:4px 10px; font-size:13px; margin:14px 0; } .card dt { color:var(--dim); } .card dd { margin:0; }
+.card .pc { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .card h4 { font-size:13px; margin:0 0 6px; }
+.card h4.p { color:#6fcf97; } .card h4.m { color:#ff8a80; }
+.card ul { margin:0; padding-left:16px; font-size:13px; color:#c9d1dc; } .card li { margin-bottom:4px; }
+#tip { position:fixed; pointer-events:none; z-index:20; background:#e8ecf2; color:#0d1117; font-size:12.5px; line-height:1.45; padding:8px 10px; border-radius:8px; max-width:280px; opacity:0; transition:opacity .1s; box-shadow:0 6px 24px rgba(0,0,0,.4); }
+#tip b { display:block; }
+.note { color:var(--dim); font-size:12.5px; margin:12px 0 0; }
+.src { columns:2; font-size:13px; padding-left:18px; margin:0; } .src li { margin-bottom:4px; break-inside:avoid; }
+@media (max-width:1000px) { .g2 { grid-template-columns:1fr; } .weights { grid-template-columns:1fr; } .src { columns:1; } .cards { grid-template-columns:1fr; } }
+</style></head><body>
+<header class="top"><div><p class="tag">COMPARISON MATRIX · AGENT BROWSER</p><h1>에이전트에게 브라우저를 맡기는 다섯 가지 방법</h1><p class="sub">Chrome 확장(Claude · Codex) · MCP 플러그인 · Playwright CLI · ego lite 비교 — 가중치를 바꾸면 순위가 다시 계산됩니다.</p></div>
+<div class="stamp">2026-12-12 기준<br>5개 방식 × 12개 기준</div></header>
+<div class="bar"><div class="in"><span class="lbl">방식</span><button class="chip on" data-app="cic" aria-pressed="true"><i style="background:#338ced"></i>Claude in Chrome</button><button class="chip on" data-app="cdx" aria-pressed="true"><i style="background:#e76624"></i>ChatGPT·Codex 확장</button><button class="chip on" data-app="mcp" aria-pressed="true"><i style="background:#00a888"></i>MCP 플러그인</button><button class="chip on" data-app="pwc" aria-pressed="true"><i style="background:#d28e05"></i>Playwright CLI</button><button class="chip on" data-app="ego" aria-pressed="true"><i style="background:#e24d8b"></i>ego lite</button><span class="sep"></span><span class="lbl">우선순위</span><button class="pre on" data-p="balanced">균형</button><button class="pre" data-p="personal">개인 업무 자동화</button><button class="pre" data-p="devtest">웹앱 개발·테스트</button><button class="pre" data-p="scrape">대량 수집·병렬</button><button class="pre" data-p="enterprise">조직 보안 우선</button></div></div>
+<main>
+  <div class="g2">
+    <section class="panel"><h2>가중 종합 점수</h2><p class="desc" id="pdesc">모든 기준을 같은 비중으로 본 평균 (1~5)</p>
+      <div class="rank" id="rank"></div><div class="axis"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div></section>
+    <section class="panel"><h2>기준별 가중치</h2><p class="desc">0이면 제외, 3이면 세 배 비중. 슬라이더를 움직이면 왼쪽 순위가 다시 계산됩니다.</p><div class="weights" id="weights"></div></section>
+  </div>
+  <section class="panel"><h2>점수 히트맵</h2><p class="desc">칸에 마우스를 올리면 근거가 보입니다. 가중치 0인 기준은 흐리게 표시됩니다.</p>
+    <div class="tbl"><table class="heat" id="heat"></table></div>
+    <div class="scale">낮음 <span style="background:#1c2b44"></span><span style="background:#24416b"></span><span style="background:#2f62a6"></span><span style="background:#5a93df"></span><span style="background:#a7c8f2"></span> 높음</div></section>
+  <section class="panel"><h2>기능 체크표</h2><p class="desc">● 지원 · ◐ 부분·설정 필요 · ○ 미지원 (2026-12 공식 문서 기준)</p>
+    <div class="tbl"><table class="feat"><thead><tr><th></th><th data-app="cic"><i style="background:#338ced"></i>Claude in Chrome</th><th data-app="cdx"><i style="background:#e76624"></i>ChatGPT·Codex 확장</th><th data-app="mcp"><i style="background:#00a888"></i>MCP 플러그인</th><th data-app="pwc"><i style="background:#d28e05"></i>Playwright CLI</th><th data-app="ego"><i style="background:#e24d8b"></i>ego lite</th></tr></thead><tbody><tr><th>내 로그인 상태 사용<small>MCP는 확장 모드, CLI는 영구 프로필·상태 파일</small></th><td data-app="cic" class="f-yes"><span>●</span>지원</td><td data-app="cdx" class="f-yes"><span>●</span>지원</td><td data-app="mcp" class="f-part"><span>◐</span>부분</td><td data-app="pwc" class="f-part"><span>◐</span>부분</td><td data-app="ego" class="f-yes"><span>●</span>지원</td></tr><tr><th>내 브라우저를 점유하지 않음<small>확장형은 같은 브라우저에서 탭 그룹으로 실행</small></th><td data-app="cic" class="f-part"><span>◐</span>부분</td><td data-app="cdx" class="f-part"><span>◐</span>부분</td><td data-app="mcp" class="f-yes"><span>●</span>지원</td><td data-app="pwc" class="f-yes"><span>●</span>지원</td><td data-app="ego" class="f-yes"><span>●</span>지원</td></tr><tr><th>여러 작업 병렬 실행<small>MCP 영구 프로필은 1인스턴스</small></th><td data-app="cic" class="f-no"><span>○</span>미지원</td><td data-app="cdx" class="f-part"><span>◐</span>부분</td><td data-app="mcp" class="f-part"><span>◐</span>부분</td><td data-app="pwc" class="f-yes"><span>●</span>지원</td><td data-app="ego" class="f-yes"><span>●</span>지원</td></tr><tr><th>어떤 에이전트든 연결</th><td data-app="cic" class="f-no"><span>○</span>미지원</td><td data-app="cdx" class="f-no"><span>○</span>미지원</td><td data-app="mcp" class="f-yes"><span>●</span>지원</td><td data-app="pwc" class="f-yes"><span>●</span>지원</td><td data-app="ego" class="f-yes"><span>●</span>지원</td></tr><tr><th>헤드리스 · CI</th><td data-app="cic" class="f-no"><span>○</span>미지원</td><td data-app="cdx" class="f-no"><span>○</span>미지원</td><td data-app="mcp" class="f-yes"><span>●</span>지원</td><td data-app="pwc" class="f-yes"><span>●</span>지원</td><td data-app="ego" class="f-no"><span>○</span>미지원</td></tr><tr><th>Linux 지원<small>Claude in Chrome은 Linux Chrome 가능, WSL 불가</small></th><td data-app="cic" class="f-part"><span>◐</span>부분</td><td data-app="cdx" class="f-no"><span>○</span>미지원</td><td data-app="mcp" class="f-yes"><span>●</span>지원</td><td data-app="pwc" class="f-yes"><span>●</span>지원</td><td data-app="ego" class="f-no"><span>○</span>미지원</td></tr><tr><th>사이트별 허가 · 관리자 정책<small>ego는 스킬 규칙과 handOff로 사람 확인</small></th><td data-app="cic" class="f-yes"><span>●</span>지원</td><td data-app="cdx" class="f-yes"><span>●</span>지원</td><td data-app="mcp" class="f-no"><span>○</span>미지원</td><td data-app="pwc" class="f-no"><span>○</span>미지원</td><td data-app="ego" class="f-no"><span>○</span>미지원</td></tr><tr><th>로그인·CAPTCHA 시 사람에게 넘김</th><td data-app="cic" class="f-yes"><span>●</span>지원</td><td data-app="cdx" class="f-yes"><span>●</span>지원</td><td data-app="mcp" class="f-part"><span>◐</span>부분</td><td data-app="pwc" class="f-part"><span>◐</span>부분</td><td data-app="ego" class="f-yes"><span>●</span>지원</td></tr><tr><th>네트워크·콘솔 읽기<small>ego는 CDP 직접 호출</small></th><td data-app="cic" class="f-yes"><span>●</span>지원</td><td data-app="cdx" class="f-yes"><span>●</span>지원</td><td data-app="mcp" class="f-yes"><span>●</span>지원</td><td data-app="pwc" class="f-yes"><span>●</span>지원</td><td data-app="ego" class="f-yes"><span>●</span>지원</td></tr><tr><th>성능 트레이스 분석<small>Chrome DevTools MCP가 전문</small></th><td data-app="cic" class="f-no"><span>○</span>미지원</td><td data-app="cdx" class="f-no"><span>○</span>미지원</td><td data-app="mcp" class="f-yes"><span>●</span>지원</td><td data-app="pwc" class="f-part"><span>◐</span>부분</td><td data-app="ego" class="f-part"><span>◐</span>부분</td></tr><tr><th>테스트 코드로 남기기</th><td data-app="cic" class="f-no"><span>○</span>미지원</td><td data-app="cdx" class="f-no"><span>○</span>미지원</td><td data-app="mcp" class="f-part"><span>◐</span>부분</td><td data-app="pwc" class="f-yes"><span>●</span>지원</td><td data-app="ego" class="f-no"><span>○</span>미지원</td></tr><tr><th>무료<small>모델 사용료는 별도</small></th><td data-app="cic" class="f-no"><span>○</span>미지원</td><td data-app="cdx" class="f-no"><span>○</span>미지원</td><td data-app="mcp" class="f-yes"><span>●</span>지원</td><td data-app="pwc" class="f-yes"><span>●</span>지원</td><td data-app="ego" class="f-yes"><span>●</span>지원</td></tr></tbody></table></div></section>
+  <section><div class="cards"><details class="card" data-app="cic" style="--c:#338ced">
+<summary><span class="k">브라우저 확장</span><b>Claude in Chrome</b><span class="o">가장 쉽게 ‘내 브라우저’를 Claude에게 맡기는 방법. 사이트별 허가와 관리자 정책이 강점</span></summary>
+<dl><dt>연결</dt><dd>내 Chrome에 확장을 깔고, Claude 앱·Claude Code(<code>claude --chrome</code>)가 그 확장을 통해 탭을 조작</dd><dt>브라우저</dt><dd>사용자의 실제 Chrome(Edge 및 Chromium 계열 감지)</dd><dt>에이전트</dt><dd>Claude 전용 (Claude 앱 · Claude Code · VS Code 확장)</dd><dt>비용·플랫폼</dt><dd>유료 Claude 요금제 필요 · 데스크톱 Chrome/Edge (WSL·모바일 미지원)</dd></dl>
+<div class="pc"><div><h4 class="p">＋ 장점</h4><ul><li>설치가 쉽다: 웹스토어 확장 + 로그인</li><li>내 로그인·쿠키를 그대로 사용, CAPTCHA도 적다</li><li>사이트별 허가, 민감 동작 전 재확인, 팀·엔터프라이즈 관리자 허용·차단 목록</li><li>콘솔·네트워크·DOM 읽기, GIF 녹화, 파일 업로드 등 개발 보조 기능</li><li>로그인·CAPTCHA를 만나면 멈추고 사람에게 넘김</li></ul></div><div><h4 class="m">－ 단점</h4><ul><li>Claude에서만 쓸 수 있다 (다른 에이전트 불가)</li><li>내가 쓰는 Chrome 창에서 탭 그룹으로 돌아 작업 공간을 공유</li><li>병렬 작업·대량 수집에는 맞지 않는다</li><li>스크린샷 중심이라 화면에 보이는 민감 정보가 대화에 들어갈 수 있다</li><li>ZDR 조직에서는 Claude Code 연동 불가, 서드파티(Bedrock 등) 경유 불가</li></ul></div></div></details><details class="card" data-app="cdx" style="--c:#e76624">
+<summary><span class="k">브라우저 확장</span><b>ChatGPT·Codex 확장</b><span class="o">Codex 사용자가 로그인된 SaaS(LinkedIn·Salesforce·Gmail)를 다룰 때. 내장 브라우저·Computer Use와 역할을 나눈다</span></summary>
+<dl><dt>연결</dt><dd>ChatGPT 데스크톱 앱의 Computer Use 설정에서 브라우저 플러그인을 켜고, 확장이 실제 브라우저를 조작 (2026-05 Codex for Chrome으로 출시)</dd><dt>브라우저</dt><dd>Chrome · Edge · Brave · Opera · Vivaldi</dd><dt>에이전트</dt><dd>ChatGPT Work · Codex 채팅 전용</dd><dt>비용·플랫폼</dt><dd>ChatGPT 요금제 필요 · macOS · Windows 데스크톱 앱 필요 (지역별 출시 차이)</dd></dl>
+<div class="pc"><div><h4 class="p">＋ 장점</h4><ul><li>지원 브라우저가 가장 넓다 (Chrome 외 4종)</li><li>도메인 허용·차단 목록, 새 사이트마다 확인</li><li>사이드 채팅·탭 멘션·선택 텍스트 가져오기 등 읽기 보조가 풍부</li><li>localhost는 내장 브라우저, 로그인 사이트는 확장으로 도구를 골라 쓴다</li></ul></div><div><h4 class="m">－ 단점</h4><ul><li>ChatGPT·Codex에서만 동작</li><li>데스크톱 앱이 실행 중이어야 한다</li><li>출시가 최근(2026-05)이고 이름·범위가 바뀌는 중</li><li>대량·병렬 자동화보다는 대화형 작업용</li></ul></div></div></details><details class="card" data-app="mcp" style="--c:#00a888">
+<summary><span class="k">플러그인 / MCP 서버</span><b>MCP 플러그인</b><span class="o">어떤 에이전트에서든 표준 방식으로 붙는 범용 어댑터. 탐색형 자동화·디버깅·성능 분석에 강하다</span></summary>
+<dl><dt>연결</dt><dd>에이전트에 MCP 서버를 플러그인으로 등록하면 browser_click 같은 도구 수십 개가 대화에 노출</dd><dt>브라우저</dt><dd>별도 브라우저 프로필이 기본 (확장 모드로 기존 Chrome 연결 가능)</dd><dt>에이전트</dt><dd>MCP를 지원하는 거의 모든 에이전트</dd><dt>비용·플랫폼</dt><dd>무료 (오픈소스) · Windows · macOS · Linux, Chromium · Firefox · WebKit</dd></dl>
+<div class="pc"><div><h4 class="p">＋ 장점</h4><ul><li>에이전트를 가리지 않는다 (Claude Code · Codex · Cursor · Copilot …)</li><li>접근성 스냅샷 기반이라 시각 모델이 필요 없다</li><li>Chrome DevTools MCP: 성능 트레이스, 소스맵 스택, 네트워크 분석</li><li>헤드리스·격리 프로필·저장 상태 등 설정 옵션이 많다</li><li>크로스 브라우저·리눅스·CI 환경에서도 동작</li></ul></div><div><h4 class="m">－ 단점</h4><ul><li>도구 스키마와 스냅샷이 매번 컨텍스트에 들어가 토큰을 많이 쓴다 (공개 비교 예: 작업당 약 11만 vs CLI 약 2.7만)</li><li>기본 프로필은 로그인 상태가 없다 — 확장 모드나 storage-state를 따로 구성</li><li>영구 프로필은 한 인스턴스만, 병렬은 --isolated로 따로</li><li>MCP 클라이언트에 브라우저 내용 전체가 노출된다 (공식 경고)</li></ul></div></div></details><details class="card" data-app="pwc" style="--c:#d28e05">
+<summary><span class="k">CLI + 스킬</span><b>Playwright CLI</b><span class="o">코딩 에이전트가 웹앱을 테스트·검증하고 결과를 코드(테스트)로 남길 때의 표준</span></summary>
+<dl><dt>연결</dt><dd>에이전트가 셸에서 <code>playwright-cli open/click/snapshot</code> 같은 명령을 실행, 결과는 디스크 파일로 받는다</dd><dt>브라우저</dt><dd>Playwright가 띄우는 브라우저 (기본 헤드리스, 세션별 분리)</dd><dt>에이전트</dt><dd>셸을 쓰는 코딩 에이전트 전반 (Claude Code · Copilot …)</dd><dt>비용·플랫폼</dt><dd>무료 (오픈소스) · Windows · macOS · Linux, CI 친화</dd></dl>
+<div class="pc"><div><h4 class="p">＋ 장점</h4><ul><li>토큰 효율: 페이지 데이터를 억지로 컨텍스트에 넣지 않는다</li><li>헤드리스 기본, 세션 이름으로 여러 브라우저를 나눠 실행</li><li>결과를 Playwright 테스트 코드로 남겨 CI에서 재현</li><li>show 대시보드로 실행 중 세션을 보고 개입</li><li>Microsoft가 코딩 에이전트용으로 권장</li></ul></div><div><h4 class="m">－ 단점</h4><ul><li>내 일상 브라우저의 로그인·확장이 없다 — 로그인은 따로 준비</li><li>명령 1회=1동작이라 긴 탐색에서는 호출이 많아진다 (긴 흐름에서 MCP보다 토큰이 더 든 측정도 있음)</li><li>봇 탐지·CAPTCHA에 더 자주 걸린다</li><li>사람과 같은 화면에서 함께 일하는 용도는 아니다</li></ul></div></div></details><details class="card" data-app="ego" style="--c:#e24d8b">
+<summary><span class="k">에이전트 전용 브라우저</span><b>ego lite</b><span class="o">로그인된 실제 업무를 여러 에이전트가 병렬로, 내 작업을 방해하지 않고 처리하게 할 때</span></summary>
+<dl><dt>연결</dt><dd>ego lite를 브라우저로 설치하면 ego-browser 스킬이 깔리고, 에이전트가 자바스크립트 코드로 Space(격리 작업 공간)를 조작</dd><dt>브라우저</dt><dd>ego lite 자체 (Chromium 기반, Chrome 데이터 이전)</dd><dt>에이전트</dt><dd>스킬을 읽는 에이전트 전반 (Claude Code · Codex · Cursor · Gemini CLI · Hermes …)</dd><dt>비용·플랫폼</dt><dd>무료 · macOS · Windows (Linux는 로드맵)</dd></dl>
+<div class="pc"><div><h4 class="p">＋ 장점</h4><ul><li>Space 격리: 에이전트는 자기 Space에서, 나는 내 탭에서 동시에 작업</li><li>여러 Space 병렬 실행 (쇼핑몰 4곳 동시 비교 등)</li><li>코드 기반 API: 여러 단계를 스크립트 한 번에 묶어 호출 수·토큰을 줄인다</li><li>로그인·인증은 handOff로 사람에게 넘기고 이어받기</li><li>에이전트를 가리지 않고 무료, 데이터는 로컬</li></ul></div><div><h4 class="m">－ 단점</h4><ul><li>새 브라우저를 일상 브라우저로 들여야 효과가 크다</li><li>Linux·헤드리스·CI 미지원 — 테스트 파이프라인용은 아님</li><li>2026년에 나온 젊은 제품, 벤치마크는 자체 발표</li><li>에이전트가 로그인된 프로필 전체에 접근 — 권한 통제는 스킬·사람 몫</li><li>백그라운드 탭 스크린샷 불가 등 쓰면서 익혀야 할 규칙이 있다</li></ul></div></div></details></div></section>
+  <section class="panel"><h2>출처 · 주의</h2><p class="desc">점수는 작성자 평가입니다. 각 제품의 공식 문서(2026-12 확인)와 이 세션에서 ego lite를 실제로 쓴 경험을 바탕으로 매겼고, 토큰·속도 수치는 공개 비교·자체 벤치마크 인용이라 환경에 따라 달라집니다.</p><ol class="src"><li><a href="https://code.claude.com/docs/en/chrome" target="_blank" rel="noopener">Claude Code — Use Claude Code with Chrome</a></li><li><a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome" target="_blank" rel="noopener">Claude Help — Get started with Claude in Chrome</a></li><li><a href="https://developers.openai.com/codex/app/chrome-extension" target="_blank" rel="noopener">OpenAI — Codex/ChatGPT browser extension</a></li><li><a href="https://www.macrumors.com/2026/05/07/openai-codex-chrome-extension/" target="_blank" rel="noopener">MacRumors — OpenAI&#x27;s Codex Now Works in Chrome (2026-05-07)</a></li><li><a href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener">microsoft/playwright-mcp README</a></li><li><a href="https://github.com/microsoft/playwright-cli" target="_blank" rel="noopener">microsoft/playwright-cli README</a></li><li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp README</a></li><li><a href="https://github.com/citrolabs/ego-lite" target="_blank" rel="noopener">citrolabs/ego-lite README</a></li><li><a href="https://betterstack.com/community/guides/ai/playwright-cli-vs-mcp-browser/" target="_blank" rel="noopener">Better Stack — Playwright CLI vs MCP</a></li><li><a href="https://www.testmuai.com/blog/playwright-cli-vs-mcp-vs-kane-cli/" target="_blank" rel="noopener">TestMu AI — Playwright CLI vs MCP (긴 흐름 역전 사례)</a></li></ol></section>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+const D = {"apps": [{"id": "cic", "short": "Claude in Chrome", "kind": "브라우저 확장", "color": "#338ced"}, {"id": "cdx", "short": "ChatGPT·Codex 확장", "kind": "브라우저 확장", "color": "#e76624"}, {"id": "mcp", "short": "MCP 플러그인", "kind": "플러그인 / MCP 서버", "color": "#00a888"}, {"id": "pwc", "short": "Playwright CLI", "kind": "CLI + 스킬", "color": "#d28e05"}, {"id": "ego", "short": "ego lite", "kind": "에이전트 전용 브라우저", "color": "#e24d8b"}], "crit": [{"k": "login", "n": "로그인 재사용", "d": "내가 이미 로그인한 사이트를 바로 쓸 수 있는가"}, {"k": "coexist", "n": "사람과 동시 작업", "d": "에이전트가 일하는 동안 내 브라우저를 그대로 쓸 수 있는가"}, {"k": "parallel", "n": "병렬 처리", "d": "여러 작업·사이트를 동시에 돌릴 수 있는가"}, {"k": "token", "n": "토큰 효율", "d": "같은 일을 적은 컨텍스트·호출로 끝내는가"}, {"k": "agent", "n": "에이전트 호환", "d": "특정 회사 에이전트에 묶이지 않는가"}, {"k": "setup", "n": "도입 쉬움", "d": "설치·설정이 간단한가"}, {"k": "ci", "n": "재현성·CI", "d": "헤드리스·리눅스·테스트 코드로 반복 실행할 수 있는가"}, {"k": "debug", "n": "디버깅 도구", "d": "콘솔·네트워크·성능 등 개발 정보를 얻는가"}, {"k": "govern", "n": "보안·권한 통제", "d": "사이트별 허가·관리자 정책·노출 범위 통제가 되는가"}, {"k": "cost", "n": "비용", "d": "도구 자체 비용이 낮은가"}, {"k": "platform", "n": "플랫폼 폭", "d": "OS·브라우저 지원 범위가 넓은가"}, {"k": "mature", "n": "성숙도", "d": "출시 기간·생태계·문서가 충분한가"}], "scores": {"cic": {"login": 5, "coexist": 3, "parallel": 2, "token": 2, "agent": 2, "setup": 5, "ci": 1, "debug": 4, "govern": 5, "cost": 2, "platform": 3, "mature": 4}, "cdx": {"login": 5, "coexist": 3, "parallel": 2, "token": 3, "agent": 2, "setup": 4, "ci": 1, "debug": 3, "govern": 4, "cost": 2, "platform": 4, "mature": 3}, "mcp": {"login": 3, "coexist": 4, "parallel": 3, "token": 2, "agent": 5, "setup": 4, "ci": 3, "debug": 5, "govern": 2, "cost": 5, "platform": 5, "mature": 5}, "pwc": {"login": 2, "coexist": 5, "parallel": 4, "token": 4, "agent": 4, "setup": 4, "ci": 5, "debug": 4, "govern": 3, "cost": 5, "platform": 5, "mature": 4}, "ego": {"login": 5, "coexist": 5, "parallel": 5, "token": 4, "agent": 4, "setup": 4, "ci": 1, "debug": 4, "govern": 3, "cost": 5, "platform": 2, "mature": 2}}, "why": {"cic|login": "내 Chrome의 로그인 상태를 공유", "cic|coexist": "같은 Chrome 창에서 탭 그룹으로 실행", "cic|govern": "사이트별 허가 + 관리자 허용·차단 목록", "cic|agent": "Claude 앱·Claude Code에서만", "cic|token": "스크린샷·도구 정의가 컨텍스트를 차지 (기본 켜기 시 컨텍스트 증가 공식 안내)", "cdx|platform": "Chrome·Edge·Brave·Opera·Vivaldi", "cdx|agent": "ChatGPT Work·Codex에서만", "cdx|mature": "2026-05 출시, 이름 변경 중", "mcp|token": "도구 스키마+접근성 트리가 매 호출 컨텍스트로", "mcp|debug": "DevTools MCP 성능 트레이스·소스맵", "mcp|govern": "공식 경고: 브라우저 내용 전체가 클라이언트에 노출", "mcp|login": "확장 모드·storage-state로 가능, 기본은 새 프로필", "pwc|ci": "헤드리스 기본, 테스트 코드로 재현", "pwc|login": "로그인은 영구 프로필·상태 파일로 별도 준비", "pwc|token": "결과를 디스크로 — 단 긴 흐름에서는 역전 사례", "ego|parallel": "Space 여러 개 동시 실행", "ego|coexist": "에이전트 Space와 내 탭이 분리", "ego|ci": "데스크톱 앱, 헤드리스·Linux 미지원", "ego|platform": "macOS·Windows만 (Linux 로드맵)", "ego|mature": "2026년 출시, 자체 벤치마크", "ego|token": "코드 한 번에 여러 단계 (자체 발표 기준 우위)"}, "presets": [{"id": "balanced", "n": "균형", "w": {"login": 1, "coexist": 1, "parallel": 1, "token": 1, "agent": 1, "setup": 1, "ci": 1, "debug": 1, "govern": 1, "cost": 1, "platform": 1, "mature": 1}}, {"id": "personal", "n": "개인 업무 자동화", "w": {"login": 3, "coexist": 3, "parallel": 0, "token": 1, "agent": 1, "setup": 2, "ci": 0, "debug": 0, "govern": 2, "cost": 1, "platform": 0, "mature": 0}}, {"id": "devtest", "n": "웹앱 개발·테스트", "w": {"login": 0, "coexist": 1, "parallel": 2, "token": 3, "agent": 2, "setup": 1, "ci": 3, "debug": 3, "govern": 1, "cost": 1, "platform": 2, "mature": 2}}, {"id": "scrape", "n": "대량 수집·병렬", "w": {"login": 2, "coexist": 2, "parallel": 3, "token": 3, "agent": 1, "setup": 1, "ci": 1, "debug": 1, "govern": 1, "cost": 2, "platform": 1, "mature": 1}}, {"id": "enterprise", "n": "조직 보안 우선", "w": {"login": 1, "coexist": 1, "parallel": 1, "token": 1, "agent": 1, "setup": 1, "ci": 1, "debug": 1, "govern": 3, "cost": 1, "platform": 1, "mature": 3}}]};
+const SEQ = ["#1c2b44","#24416b","#2f62a6","#5a93df","#a7c8f2"];
+let W = Object.assign({}, D.presets[0].w);
+const on = new Set(D.apps.map(a => a.id));
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; const x = Math.min(e.clientX + 14, innerWidth - 300); tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+function total(id) { let s = 0, w = 0; for (const c of D.crit) { s += D.scores[id][c.k] * W[c.k]; w += W[c.k]; } return w ? s / w : 0; }
+function renderRank() {
+  const list = D.apps.filter(a => on.has(a.id)).map(a => ({...a, t: total(a.id)})).sort((a, b) => b.t - a.t);
+  const best = list.length ? list[0].t : 0;
+  document.getElementById("rank").innerHTML = list.map(a => `<div class="row${a.t === best ? " top" : ""}" data-id="${a.id}"><span class="nm"><i style="background:${a.color}"></i>${a.short}</span><div class="track"><div class="fill" style="width:${(a.t - 1) / 4 * 100}%;background:${a.color}"></div></div><span class="v">${a.t.toFixed(2)}</span></div>`).join("");
+  document.querySelectorAll("#rank .row").forEach(r => {
+    r.onmousemove = e => { const id = r.dataset.id; const top = D.crit.filter(c => W[c.k] > 0).map(c => [c, D.scores[id][c.k] * W[c.k]]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0].n).join(", ");
+      showTip(e, `<b>${D.apps.find(a => a.id === id).short} · ${total(id).toFixed(2)}</b>점수를 끌어올린 기준: ${top}`); };
+    r.onmouseleave = hideTip; });
+}
+function renderHeat() {
+  const apps = D.apps.filter(a => on.has(a.id));
+  let h = "<thead><tr><th></th>" + apps.map(a => `<th><i style="background:${a.color}"></i>${a.short}</th>`).join("") + "</tr></thead><tbody>";
+  for (const c of D.crit) {
+    h += `<tr class="${W[c.k] ? "" : "w0"}"><th>${c.n} <small>${c.d}</small></th>`;
+    for (const a of apps) { const v = D.scores[a.id][c.k]; h += `<td class="${v >= 4 ? "hi" : "lo"}" style="background:${SEQ[v - 1]}" data-a="${a.id}" data-k="${c.k}">${v}</td>`; }
+    h += "</tr>";
+  }
+  const t = document.getElementById("heat"); t.innerHTML = h + "</tbody>";
+  t.querySelectorAll("td").forEach(td => {
+    td.onmousemove = e => { const a = D.apps.find(x => x.id === td.dataset.a), c = D.crit.find(x => x.k === td.dataset.k); const why = D.why[a.id + "|" + c.k];
+      showTip(e, `<b>${a.short} · ${c.n} ${td.textContent}/5</b>${why || c.d}`); };
+    td.onmouseleave = hideTip; });
+}
+function renderWeights() {
+  document.getElementById("weights").innerHTML = D.crit.map(c => `<label class="w"><span>${c.n}</span><input type="range" min="0" max="3" step="1" value="${W[c.k]}" data-k="${c.k}" aria-label="${c.n} 가중치"><b>${W[c.k]}</b></label>`).join("");
+  document.querySelectorAll("#weights input").forEach(i => i.oninput = () => { W[i.dataset.k] = +i.value; i.nextElementSibling.textContent = i.value;
+    document.querySelectorAll(".pre").forEach(p => p.classList.remove("on")); document.getElementById("pdesc").textContent = "직접 조정한 가중치로 계산한 평균 (1~5)"; renderRank(); renderHeat(); });
+}
+document.querySelectorAll(".pre").forEach(b => b.onclick = () => {
+  const p = D.presets.find(x => x.id === b.dataset.p); W = Object.assign({}, p.w);
+  document.querySelectorAll(".pre").forEach(x => x.classList.toggle("on", x === b));
+  document.getElementById("pdesc").textContent = p.id === "balanced" ? "모든 기준을 같은 비중으로 본 평균 (1~5)" : `‘${p.n}’ 우선순위로 가중한 평균 (1~5)`;
+  renderWeights(); renderRank(); renderHeat(); });
+document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+  const id = b.dataset.app; if (on.has(id)) { if (on.size === 1) return; on.delete(id); } else on.add(id);
+  b.classList.toggle("on", on.has(id)); b.setAttribute("aria-pressed", on.has(id));
+  document.querySelectorAll(`[data-app="${id}"]:not(.chip)`).forEach(el => el.classList.toggle("hid", !on.has(id)));
+  renderRank(); renderHeat(); });
+renderWeights(); renderRank(); renderHeat();
+</script>
+</body></html>
